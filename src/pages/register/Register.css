@@ -18,12 +18,12 @@
     grid-template-columns: 1.1fr 0.9fr;
     width: 100%;
     max-width: 1100px;
-    min-height: 680px; /* Un poco más alto para los campos extra */
+    min-height: 680px;
     background: var(--bg-panel);
     border: 1px solid rgba(31, 40, 51, 0.7);
     box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
     position: relative;
-    border-radius: 0px !important; /* Esquinas afiladas intactas */
+    border-radius: 0px !important;
 }
 
 /* ==========================================================================
@@ -151,7 +151,6 @@
     line-height: 1.4;
 }
 
-/* Inputs reactivos HUD */
 .input-hud-group {
     margin-bottom: 1.2rem;
     display: flex;
@@ -306,6 +305,22 @@
     transform: rotate(45deg);
 }
 
+/* Botón de términos dentro del formulario */
+.btn-link-terms {
+    background: none;
+    border: none;
+    color: var(--accent-cyan);
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0 0.5rem;
+    font-size: 0.85rem;
+    transition: color 0.3s ease;
+}
+
+.btn-link-terms:hover {
+    color: var(--accent-purple);
+}
+
 /* ==========================================================================
    5. BOTÓN REGISTRO ACABADO NEÓN
    ========================================================================== */
@@ -359,7 +374,7 @@
 }
 
 /* ==========================================================================
-   6. RESPONSIVIDAD (SOLO MEDIA QUERIES)
+   6. RESPONSIVIDAD
    ========================================================================== */
 @media (max-width: 900px) {
     .register-master-grid {
@@ -385,6 +400,7 @@
         font-size: 1.6rem;
     }
 }
+
 /* ==========================================================================
    7. LOGIN / REGISTRO CON GOOGLE
    ========================================================================== */
@@ -442,4 +458,74 @@
 
 .auth-divider span {
     padding: 0 0.9rem;
+}
+
+/* ==========================================================================
+   8. MODAL DE TÉRMINOS Y CONDICIONES
+   ========================================================================== */
+.terms-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.terms-modal-content {
+    background: var(--bg-panel);
+    padding: 2.5rem;
+    border: 1px solid var(--accent-cyan);
+    border-radius: 0px !important;
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    color: var(--text);
+    position: relative;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+}
+
+.close-modal-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: color 0.3s ease;
+}
+
+.close-modal-btn:hover {
+    color: var(--accent-cyan);
+}
+
+.terms-body {
+    margin: 1.5rem 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+.btn-close-modal {
+    width: 100%;
+    padding: 0.8rem;
+    background: var(--accent-cyan);
+    color: var(--bg-app);
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: filter 0.3s ease;
+}
+
+.btn-close-modal:hover {
+    filter: brightness(1.2);
 }
