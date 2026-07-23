@@ -1,0 +1,224 @@
+/* ==========================================================================
+   1. ESTILOS BASE - ESCRITORIO DE DOS COLUMNAS (RESTAURADO)
+   ========================================================================== */
+.main-container {
+    min-height: calc(100vh - 80px); 
+    background-color: var(--bg-app);
+    display: flex;
+    align-items: center;
+    justify-content: space-between; 
+    padding: 2rem 6%; /* Un poco más de aire a los lados */
+    position: relative;
+    overflow: hidden;
+    gap: 5rem;       /* Mayor separación entre texto y carrusel */
+}
+
+.hero-content {
+    flex: 1.1;       /* Toma un espacio ligeramente mayor */
+    max-width: 600px;
+    z-index: 2;
+}
+
+.hero-title {
+    color: var(--text);
+    font-size: 3.2rem; /* Restaurado a un tamaño imponente en escritorio */
+    font-weight: 800;    
+    line-height: 1.25;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.hero-subtitle {
+    color: var(--text-muted-3);
+    font-size: 1.15rem; /* Subtítulo con mayor presencia en monitor */
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.hero-buttons a {
+    text-decoration: none;
+    display: inline-flex;
+}
+
+.hero-buttons button {
+    padding: 0.85rem 2.2rem;
+    font-size: 0.95rem; 
+    font-weight: 700;
+    border-radius: 0px; 
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: var(--accent-cyan);
+    color: var(--bg-app);
+    border: none;
+    box-shadow: 0 0 15px rgba(var(--accent-cyan-rgb), 0.3);
+}
+
+.btn-primary:hover {
+    background: #fff;
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.5);
+    transform: translateY(-3px);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border: 2px solid var(--border);
+}
+
+.btn-secondary:hover {
+    border-color: var(--accent-purple);
+    color: var(--accent-purple);
+    box-shadow: 0 0 15px rgba(var(--accent-purple-rgb), 0.3);
+    transform: translateY(-3px);
+}
+
+/* Área multimedia ampliada para pantallas de laptops y computadoras normales */
+.hero-media-wrapper {
+    display: block; 
+    flex: 0.9;
+    width: 100%;
+    max-width: 640px;  /* Más ancho como antes */
+    height: 420px;     /* Más alto para lucir el video */
+    position: relative;
+    z-index: 2;
+}
+
+.hero-swiper {
+    width: 100%;
+    height: 100%;
+    border: 2px solid var(--border); 
+}
+
+.media-slide {
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+}
+
+.media-slide img,
+.media-slide video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+}
+
+/* Flechas de Navegación */
+.hero-media-wrapper .swiper-button-next,
+.hero-media-wrapper .swiper-button-prev {
+    color: var(--accent-cyan);
+    background: rgba(11, 12, 16, 0.85);
+    border: 1px solid var(--border);
+    width: 44px;
+    height: 44px;
+    z-index: 10;
+}
+
+
+/* ==========================================================================
+   2. ADAPTACIÓN EN MÓVILES (SE MANTIENE TU VISTA FLUIDA)
+   ========================================================================== */
+@media (max-width: 968px) {
+    .main-container {
+        flex-direction: column; 
+        justify-content: flex-start;
+        padding: 3rem 5% 2rem 5%;
+        gap: 3rem;
+        min-height: auto;
+    }
+
+    .hero-content {
+        max-width: 100%;
+        text-align: center;
+        order: 1;
+    }
+
+    .hero-title {
+        font-size: 2.1rem;
+    }
+
+    .hero-subtitle {
+        font-size: 0.95rem;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    /* En celulares adopta las dimensiones compactas perfectas */
+    .hero-media-wrapper {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        height: 250px; 
+        order: 2; 
+        z-index: 1;
+    }
+}
+
+
+/* ==========================================================================
+   3. ADAPTACIÓN PARA MONITORES ULTRA-GRANDES / TV 4K
+   ========================================================================== */
+@media (min-width: 1800px) {
+    .main-container { 
+        padding: 0 10%; 
+        gap: 8rem; 
+    }
+    .hero-title { 
+        font-size: 4.5rem; 
+    }
+    .hero-subtitle {
+        font-size: 1.4rem;
+    }
+    .hero-media-wrapper { 
+        max-width: 850px; 
+        height: 520px; 
+    }
+}
+
+/* ==========================================================================
+   4. PERSONALIZACIÓN DE INDICADORES (PUNTOS ACANALADOS GAMER)
+   ========================================================================== */
+/* Contenedor inferior de los puntos de Swiper */
+.hero-media-wrapper .swiper-pagination {
+    bottom: 15px !important;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    z-index: 15;
+}
+
+/* El punto individual de Swiper por defecto cambiado a barra recta afilada */
+.hero-media-wrapper .swiper-pagination-bullet {
+    width: 25px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.3) !important;
+    border-radius: 0px !important; /* Esquinas totalmente rectas sin redondear */
+    opacity: 1;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    cursor: pointer;
+}
+
+/* Efecto Hover al pasar el mouse por encima de una barrita */
+.hero-media-wrapper .swiper-pagination-bullet:hover {
+    background: rgba(var(--accent-cyan-rgb), 0.6) !important;
+    box-shadow: 0 0 8px rgba(var(--accent-cyan-rgb), 0.5);
+}
+
+/* Estado Activo: La barrita de la imagen o video en pantalla actualmente */
+.hero-media-wrapper .swiper-pagination-bullet-active {
+    background: var(--accent-cyan) !important; /* Cyan neón brillante */
+    width: 40px;                   /* Se expande hacia los lados de forma dinámica */
+    box-shadow: 0 0 15px rgba(var(--accent-cyan-rgb), 0.8);
+}

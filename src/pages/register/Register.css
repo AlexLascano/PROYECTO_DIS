@@ -1,0 +1,445 @@
+/* ==========================================================================
+   1. ESTRUCTURA BASE Y CONTENEDORES
+   ========================================================================== */
+.register-page {
+    min-height: 100vh;
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at center, var(--bg-panel-alt) 0%, var(--bg-app) 100%);
+    padding: 2rem;
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+}
+
+.register-master-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    width: 100%;
+    max-width: 1100px;
+    min-height: 680px; /* Un poco más alto para los campos extra */
+    background: var(--bg-panel);
+    border: 1px solid rgba(31, 40, 51, 0.7);
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+    position: relative;
+    border-radius: 0px !important; /* Esquinas afiladas intactas */
+}
+
+/* ==========================================================================
+   2. MARCA E INFRAESTRUCTURA (PANEL IZQUIERDO)
+   ========================================================================== */
+.register-branding-panel {
+    position: relative;
+    background: var(--bg-app);
+    background-image: 
+        linear-gradient(rgba(var(--accent-purple-rgb), 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(var(--accent-purple-rgb), 0.03) 1px, transparent 1px);
+    background-size: 20px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem;
+    border-right: 1px solid rgba(31, 40, 51, 0.5);
+    overflow: hidden;
+}
+
+.branding-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, transparent 30%, var(--bg-app) 90%);
+}
+
+.branding-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.branding-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    font-size: 2.5rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: var(--text);
+}
+
+.logo-icon-gaming {
+    color: var(--accent-cyan);
+    filter: drop-shadow(0 0 8px rgba(var(--accent-cyan-rgb), 0.5));
+}
+
+.branding-logo span span {
+    background: linear-gradient(180deg, var(--accent-cyan) 0%, var(--accent-purple) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.branding-quote {
+    color: var(--text-muted-3);
+    font-size: 0.85rem;
+    letter-spacing: 6px;
+    margin-top: 1rem;
+    font-weight: 700;
+}
+
+.branding-hud-specs {
+    position: absolute;
+    bottom: -150px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 2rem;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    font-family: monospace;
+    letter-spacing: 1px;
+    width: max-content;
+}
+
+.laser-scanline {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, var(--accent-purple), transparent);
+    opacity: 0.4;
+    animation: scanVertical 6s linear infinite;
+}
+
+@keyframes scanVertical {
+    0% { top: 0%; }
+    50% { top: 100%; }
+    100% { top: 0%; }
+}
+
+/* ==========================================================================
+   3. FORMULARIO DE CAPTURA DE DATOS (PANEL DERECHO)
+   ========================================================================== */
+.register-form-panel {
+    background: var(--bg-panel);
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.form-header {
+    margin-bottom: 2rem;
+}
+
+.form-header h2 {
+    font-size: 2rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--text);
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+}
+
+.form-header h2 span {
+    color: var(--accent-cyan);
+}
+
+.form-header p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+/* Inputs reactivos HUD */
+.input-hud-group {
+    margin-bottom: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.input-hud-group label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--text-muted-3);
+    letter-spacing: 1.5px;
+    font-weight: 700;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-hud-icon {
+    position: absolute;
+    left: 1rem;
+    color: var(--text-muted);
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 0.9rem 1rem 0.9rem 2.8rem;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.95rem;
+    outline: none;
+    border-radius: 0px !important;
+    transition: all 0.3s ease;
+}
+
+.input-wrapper input:focus {
+    background: var(--bg-input-focus);
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 10px rgba(var(--accent-cyan-rgb), 0.1);
+}
+
+.input-wrapper input:focus ~ .input-hud-icon {
+    color: var(--accent-cyan);
+}
+
+.input-hud-border {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: var(--accent-cyan);
+    transition: width 0.3s ease;
+}
+
+.input-wrapper input:focus ~ .input-hud-border {
+    width: 100%;
+}
+
+.toggle-password-btn {
+    position: absolute;
+    right: 1rem;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.3s ease;
+}
+
+.toggle-password-btn:hover {
+    color: var(--accent-cyan);
+}
+
+/* ==========================================================================
+   4. CHECKBOX Y ENLACES DE REDIRECCIÓN
+   ========================================================================== */
+.form-utility-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.8rem;
+    margin-bottom: 1.8rem;
+    font-size: 0.85rem;
+}
+
+.custom-checkbox-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-left: 1.8rem;
+    cursor: pointer;
+    color: var(--text-muted-3);
+    user-select: none;
+}
+
+.custom-checkbox-container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.checkmark {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 0;
+    height: 16px;
+    width: 16px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 0px !important;
+}
+
+.custom-checkbox-container:hover input ~ .checkmark {
+    border-color: var(--accent-cyan);
+}
+
+.custom-checkbox-container input:checked ~ .checkmark {
+    background: var(--accent-cyan);
+    border-color: var(--accent-cyan);
+}
+
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+.custom-checkbox-container input:checked ~ .checkmark:after {
+    display: block;
+}
+
+.custom-checkbox-container .checkmark:after {
+    left: 5px;
+    top: 2px;
+    width: 4px;
+    height: 8px;
+    border: solid var(--bg-app);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+/* ==========================================================================
+   5. BOTÓN REGISTRO ACABADO NEÓN
+   ========================================================================== */
+.btn-register-submit {
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(135deg, var(--accent-purple) 0%, var(--accent-cyan) 100%);
+    color: var(--text);
+    border: none;
+    border-radius: 0px !important;
+    font-size: 1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(var(--accent-purple-rgb), 0.3);
+    transition: all 0.3s ease;
+}
+
+.btn-register-submit:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 0 30px rgba(var(--accent-cyan-rgb), 0.4);
+}
+
+.btn-register-submit:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    filter: grayscale(0.2);
+    box-shadow: none;
+}
+
+.form-footer-redirect {
+    margin-top: 2rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.form-footer-redirect a {
+    color: var(--accent-cyan);
+    text-decoration: none;
+    font-weight: 700;
+    margin-left: 0.3rem;
+    transition: color 0.3s ease;
+}
+
+.form-footer-redirect a:hover {
+    color: var(--accent-purple);
+}
+
+/* ==========================================================================
+   6. RESPONSIVIDAD (SOLO MEDIA QUERIES)
+   ========================================================================== */
+@media (max-width: 900px) {
+    .register-master-grid {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+    }
+    
+    .register-branding-panel {
+        display: none;
+    }
+    
+    .register-form-panel {
+        padding: 3rem 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .register-page {
+        padding: 1rem;
+    }
+    
+    .form-header h2 {
+        font-size: 1.6rem;
+    }
+}
+/* ==========================================================================
+   7. LOGIN / REGISTRO CON GOOGLE
+   ========================================================================== */
+.btn-google-auth {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    padding: 0.85rem;
+    margin-bottom: 1.2rem;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 0px !important;
+    transition: all 0.3s ease;
+}
+
+.btn-google-auth svg {
+    font-size: 1.2rem;
+}
+
+.btn-google-auth:hover:not(:disabled) {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 12px rgba(var(--accent-cyan-rgb), 0.2);
+    transform: translateY(-1px);
+}
+
+.btn-google-auth:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 1.4rem;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
+
+.auth-divider span {
+    padding: 0 0.9rem;
+}

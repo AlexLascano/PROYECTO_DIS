@@ -1,0 +1,214 @@
+/* ==========================================================================
+   CONTACTOS POLIGAMER - TEMA GAMING
+   ========================================================================== */
+
+.contact {
+  padding: 5rem 5%;
+  background: var(--bg-app);
+  background-image:
+    linear-gradient(rgba(var(--accent-cyan-rgb), 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--accent-cyan-rgb), 0.02) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--text-muted);
+  font-family: 'Inter', sans-serif;
+}
+
+.contact__main-title {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 900;
+  margin-bottom: 3rem;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+.contact__main-title span {
+  color: var(--accent-cyan);
+  text-shadow: 0 0 15px rgba(var(--accent-cyan-rgb), 0.4);
+}
+
+/* ========== CONTAINER ========== */
+.contact__container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ========== CARDS ========== */
+.contact__form-card,
+.contact__info-col {
+  background: var(--bg-panel);
+  padding: 2.5rem;
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+}
+
+.contact__form-card:hover,
+.contact__info-col:hover {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 25px rgba(var(--accent-cyan-rgb), 0.15);
+  transform: translateY(-5px);
+}
+
+/* ========== FORMULARIO ========== */
+.contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.contact__form label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--text-muted-3);
+  letter-spacing: 1.5px;
+  font-weight: 700;
+}
+
+.contact__form-note {
+  font-size: 0.8rem;
+  color: var(--accent-danger);
+  background: rgba(var(--accent-danger-rgb), 0.08);
+  border: 1px solid rgba(var(--accent-danger-rgb), 0.3);
+  padding: 0.6rem 0.9rem;
+  margin-bottom: 1.2rem;
+  line-height: 1.4;
+}
+
+.contact__form input,
+.contact__form textarea {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.95rem;
+  outline: none;
+  border-radius: 0;
+  font-family: inherit;
+  transition: all 0.3s ease;
+}
+
+.contact__form input:focus,
+.contact__form textarea:focus {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 10px rgba(var(--accent-cyan-rgb), 0.1);
+}
+
+.contact__form textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* ========== BOTÓN ENVIAR ========== */
+.btn-send {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 1rem;
+  background: var(--accent-cyan);
+  color: var(--bg-app);
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  border-radius: 0;
+  box-shadow: 0 0 20px rgba(var(--accent-cyan-rgb), 0.25);
+  transition: all 0.3s ease;
+}
+
+.btn-send:hover {
+  background: #ffffff;
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.4);
+  transform: translateY(-2px);
+}
+
+/* ========== MAPA ========== */
+.contact__map {
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin-bottom: 2rem;
+}
+
+.contact__map iframe {
+  width: 100%;
+  height: 100%;
+  filter: grayscale(100%) contrast(1.2);
+}
+
+/* ========== DETALLES DE CONTACTO ========== */
+.contact__details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.contact__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+}
+
+.contact__item:hover {
+  border-color: var(--accent-purple);
+  box-shadow: 0 0 15px rgba(var(--accent-purple-rgb), 0.15);
+}
+
+.contact__item span {
+  font-size: 1.5rem;
+  color: var(--accent-cyan);
+  min-width: 30px;
+  text-align: center;
+  filter: drop-shadow(0 0 5px rgba(var(--accent-cyan-rgb), 0.3));
+}
+
+.contact__item p {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.contact__item strong {
+  font-size: 0.8rem;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.contact__item small {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1024px) {
+  .contact__container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact {
+    padding: 3rem 4%;
+  }
+
+  .contact__main-title {
+    font-size: 1.8rem;
+  }
+
+  .contact__form-card,
+  .contact__info-col {
+    padding: 1.5rem;
+  }
+}
