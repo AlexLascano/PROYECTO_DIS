@@ -63,9 +63,6 @@ const Login = () => {
                     break;
 
                 case 'auth/invalid-credential':
-                    // Firebase moderno agrupa "no existe" y "clave incorrecta"
-                    // en un mismo código por seguridad; lo verificamos aparte
-                    // para poder avisar con claridad cuando la cuenta no existe.
                     try {
                         const metodos = await fetchSignInMethodsForEmail(authFirebase, email);
                         mensaje = metodos.length === 0
@@ -118,7 +115,6 @@ const Login = () => {
             navigate('/');
         } catch (error) {
             console.error(error);
-            // El usuario cerró la ventana de Google: no es un error real.
             if (error.code === 'auth/popup-closed-by-user' || error.code === 'auth/cancelled-popup-request') {
                 return;
             }
@@ -251,13 +247,6 @@ const Login = () => {
                                 <span className="checkmark"></span>
                                 Mantener sesión activa
                             </label>
-
-                            <a
-                                href="#recuperar"
-                                className="forgot-password-link"
-                            >
-                                ¿Olvidaste tu clave?
-                            </a>
                         </div>
 
                         {/* Botón */}
