@@ -1,5 +1,5 @@
 import { FaTrashAlt } from "react-icons/fa";
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import {
     addDoc,
@@ -45,6 +45,10 @@ const Dashboard = () => {
     const [cargando, setCargando] = useState(true);
     const [ultimaActualizacion, setUltimaActualizacion] = useState('');
     const [juegoEditando, setJuegoEditando] = useState(null);
+    const genreChartRef = useRef(null);
+    const platformChartRef = useRef(null);
+    const pricingChartRef = useRef(null);
+    const chartInstancesRef = useRef({});
     // Evita que React.StrictMode (que en desarrollo monta los efectos dos
     // veces) dispare handleGet() dos veces y muestre la notificación de
     // "Catálogo cargado" duplicada.
@@ -237,8 +241,195 @@ const Dashboard = () => {
         );
     };
 
-    // Calcular géneros únicos
+    // Calcular métricas útiles para el administrador
     const totalGeneros = new Set(juegos.map((j) => j.genero).filter(Boolean)).size;
+
+    const genreStats = useMemo(() => {
+        const counts = {};
+
+        juegos.forEach((juego) => {
+            const genre = (juego.genero || 'Sin género').trim();
+            counts[genre] = (counts[genre] || 0) + 1;
+        });
+
+        return Object.entries(counts)
+            .map(([label, value]) => ({ label, value }))
+            .sort((a, b) => b.value - a.value);
+    }, [juegos]);
+
+    const platformStats = useMemo(() => {
+        const counts = {};
+
+        juegos.forEach((juego) => {
+            const platform = (juego.plataforma || 'Sin plataforma').trim();
+            counts[platform] = (counts[platform] || 0) + 1;
+        });
+
+        return Object.entries(counts)
+            .map(([label, value]) => ({ label, value }))
+            .sort((a, b) => b.value - a.value);
+    }, [juegos]);
+
+    const pricingStats = useMemo(() => {
+        const grouped = {};
+
+        juegos.forEach((juego) => {
+            const genre = (juego.genero || 'Sin género').trim();
+            if (!grouped[genre]) {
+                grouped[genre] = { count: 0, totalPrice: 0, totalDiscount: 0 };
+            }
+
+            grouped[genre].count += 1;
+            grouped[genre].totalPrice += Number(juego.precio) || 0;
+            grouped[genre].totalDiscount += Number(juego.descuento) || 0;
+        });
+
+        return Object.entries(grouped)
+            .map(([label, values]) => ({
+                label,
+                avgPrice: values.totalPrice / values.count,
+                avgDiscount: values.totalDiscount / values.count,
+            }))
+            .sort((a, b) => b.avgPrice - a.avgPrice);
+    }, [juegos]);
+
+    useEffect(() => {
+        const destroyChart = (key) => {
+            if (chartInstancesRef.current[key]) {
+                chartInstancesRef.current[key].destroy();
+                chartInstancesRef.current[key] = null;
+            }
+        };
+
+        if (typeof window === 'undefined' || !window.Chart) return undefined;
+
+        destroyChart('genre');
+        destroyChart('platform');
+        destroyChart('pricing');
+
+        const sharedOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    labels: {
+                        color: '#e2e8f0',
+                        usePointStyle: true,
+                    },
+                },
+            },
+            scales: {
+                x: {
+                    ticks: { color: '#cbd5e1' },
+                    grid: { color: 'rgba(255,255,255,0.06)' },
+                },
+                y: {
+                    ticks: { color: '#cbd5e1' },
+                    grid: { color: 'rgba(255,255,255,0.06)' },
+                },
+            },
+        };
+
+        if (genreChartRef.current) {
+            chartInstancesRef.current.genre = new window.Chart(genreChartRef.current, {
+                type: 'bar',
+                data: {
+                    labels: genreStats.map((item) => item.label),
+                    datasets: [
+                        {
+                            label: 'Juegos',
+                            data: genreStats.map((item) => item.value),
+                            backgroundColor: ['#22d3ee', '#8b5cf6', '#f59e0b', '#34d399', '#fb7185', '#60a5fa'],
+                            borderRadius: 8,
+                            borderSkipped: false,
+                        },
+                    ],
+                },
+                options: {
+                    ...sharedOptions,
+                    plugins: {
+                        ...sharedOptions.plugins,
+                        title: {
+                            display: true,
+                            text: 'Distribución por género',
+                            color: '#f8fafc',
+                            font: { weight: '700', size: 14 },
+                        },
+                    },
+                },
+            });
+        }
+
+        if (platformChartRef.current) {
+            chartInstancesRef.current.platform = new window.Chart(platformChartRef.current, {
+                type: 'doughnut',
+                data: {
+                    labels: platformStats.map((item) => item.label),
+                    datasets: [
+                        {
+                            data: platformStats.map((item) => item.value),
+                            backgroundColor: ['#22d3ee', '#8b5cf6', '#f59e0b'],
+                            borderColor: '#0f172a',
+                            borderWidth: 2,
+                        },
+                    ],
+                },
+                options: {
+                    ...sharedOptions,
+                    plugins: {
+                        ...sharedOptions.plugins,
+                        title: {
+                            display: true,
+                            text: 'Cobertura por plataforma',
+                            color: '#f8fafc',
+                            font: { weight: '700', size: 14 },
+                        },
+                    },
+                },
+            });
+        }
+
+        if (pricingChartRef.current) {
+            chartInstancesRef.current.pricing = new window.Chart(pricingChartRef.current, {
+                type: 'bar',
+                data: {
+                    labels: pricingStats.map((item) => item.label),
+                    datasets: [
+                        {
+                            label: 'Precio promedio (USD)',
+                            data: pricingStats.map((item) => Number(item.avgPrice.toFixed(2))),
+                            backgroundColor: '#22d3ee',
+                            borderRadius: 8,
+                        },
+                        {
+                            label: 'Descuento promedio (%)',
+                            data: pricingStats.map((item) => Number(item.avgDiscount.toFixed(2))),
+                            backgroundColor: '#8b5cf6',
+                            borderRadius: 8,
+                        },
+                    ],
+                },
+                options: {
+                    ...sharedOptions,
+                    plugins: {
+                        ...sharedOptions.plugins,
+                        title: {
+                            display: true,
+                            text: 'Precio y descuento por género',
+                            color: '#f8fafc',
+                            font: { weight: '700', size: 14 },
+                        },
+                    },
+                },
+            });
+        }
+
+        return () => {
+            destroyChart('genre');
+            destroyChart('platform');
+            destroyChart('pricing');
+        };
+    }, [genreStats, platformStats, pricingStats]);
 
     return (
         <div className="dash-page">
@@ -272,6 +463,25 @@ const Dashboard = () => {
             {ultimaActualizacion && (
                 <div className="dash-update-info">
                     <FaClock /> Última actualización: {ultimaActualizacion}
+                </div>
+            )}
+
+            {juegos.length > 0 ? (
+                <section className="dash-charts-section">
+                    <div className="dash-chart-card">
+                        <canvas ref={genreChartRef}></canvas>
+                    </div>
+                    <div className="dash-chart-card">
+                        <canvas ref={platformChartRef}></canvas>
+                    </div>
+                    <div className="dash-chart-card">
+                        <canvas ref={pricingChartRef}></canvas>
+                    </div>
+                </section>
+            ) : (
+                <div className="dash-chart-empty">
+                    <p>📊 Los gráficos aparecerán aquí cuando agregues juegos al catálogo.</p>
+                    <span>Este panel te ayudará a monitorear la distribución por género, plataformas y estrategia de precios.</span>
                 </div>
             )}
 
