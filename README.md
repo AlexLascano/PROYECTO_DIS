@@ -20,7 +20,7 @@
 
 **PoliGamer** es una plataforma web desarrollada por **Alessandro Pillajo, Alex Lascano, Erick Patiño y David Saragay** como proyecto integrador de desarrollo de software, con el propósito de crear un espacio moderno donde la comunidad gamer pueda descubrir contenido, interactuar y disfrutar de una experiencia digital optimizada mediante tecnologías web de última generación.
 
-El desarrollo de PoliGamer combina una arquitectura escalable con una interfaz intuitiva, priorizando la experiencia del usuario, el rendimiento y la mantenibilidad del software. Cada componente fue diseñado siguiendo buenas prácticas de desarrollo Full Stack, permitiendo construir una plataforma robusta, segura y preparada para futuras ampliaciones.
+El desarrollo de PoliGamer combina una arquitectura escalable con una interfaz intuitiva, priorizando la experiencia del usuario, el rendimiento y la mantenibilidad del software. Cada componente fue diseñado siguiendo buenas prácticas de desarrollo web, permitiendo construir una plataforma robusta, segura y preparada para futuras ampliaciones.
 
 Nuestra visión fue ir más allá de una página web convencional. PoliGamer integra un diseño atractivo, navegación responsiva, autenticación segura, almacenamiento en la nube y una arquitectura basada en componentes reutilizables, ofreciendo una experiencia fluida tanto en dispositivos móviles como en equipos de escritorio.
 
@@ -34,7 +34,7 @@ Este proyecto representa el resultado de meses de planificación, investigación
 
 En PoliGamer creemos que los videojuegos representan mucho más que entretenimiento; son una comunidad global donde millones de personas comparten experiencias, descubren nuevas historias y construyen conexiones.
 
-Por ello desarrollamos una plataforma enfocada en brindar una experiencia moderna, dinámica y accesible, aplicando principios de ingeniería de software para ofrecer una aplicación rápida, intuitiva, escalable y preparada para evolucionar con nuevas funcionalidades.
+Por ello desarrollamos una plataforma enfocada en brindar una experiencia moderna, dinámica y accesible, aplicando principios de desarrollo de software para ofrecer una aplicación rápida, intuitiva, escalable y preparada para evolucionar con nuevas funcionalidades.
 
 Cada decisión de diseño y desarrollo fue tomada pensando en proporcionar una navegación agradable, interfaces limpias y una arquitectura sólida que garantice estabilidad y un excelente rendimiento.
 
