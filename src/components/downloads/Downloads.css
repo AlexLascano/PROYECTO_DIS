@@ -1,0 +1,266 @@
+    /* ==========================================================================
+    1. CONTEXTO GENERAL Y FONDO PREMIUM
+    ========================================================================== */
+    .downloads-container {
+    padding: 6rem 6%;
+    background: radial-gradient(circle at 20% 50%, var(--bg-panel-alt) 0%, var(--bg-app) 100%);
+    color: var(--text);
+    border-top: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    }
+
+    /* Decoración de fondo de cuadrícula cibernética sutil */
+    .downloads-container::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: linear-gradient(rgba(27, 38, 59, 0.05) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(27, 38, 59, 0.05) 1px, transparent 1px);
+    background-size: 30px 30px;
+    pointer-events: none;
+    }
+
+    .downloads-grid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1300px;
+    width: 100%;
+    gap: 5rem;
+    z-index: 2;
+    }
+
+    /* ==========================================================================
+    2. TEXTOS TIERRADOS Y LLAMATIVOS
+    ========================================================================== */
+    .downloads-content {
+    flex: 1;
+    max-width: 580px;
+    text-align: left;
+    }
+
+    .downloads-tag {
+    color: var(--accent-cyan);
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    display: block;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 10px rgba(var(--accent-cyan-rgb), 0.5);
+    }
+
+    .downloads-title {
+    font-size: 3.5rem;
+    margin-bottom: 1.2rem;
+    color: var(--text);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 900;
+    line-height: 1.1;
+    background: linear-gradient(180deg, var(--text) 40%, var(--text-muted-3) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    }
+
+    .downloads-subtitle {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 3rem;
+    }
+
+    /* ==========================================================================
+    3. BOTONES DE DESCARGA FUTURISTAS (BORDES AFILADOS)
+    ========================================================================== */
+    .download-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 360px;
+    }
+
+    .btn-download {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-soft);
+    padding: 1.1rem 1.8rem;
+    border-radius: 0px; /* Bordes estrictamente afilados */
+    text-decoration: none;
+    color: var(--text);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    backdrop-filter: blur(5px);
+    }
+
+    /* Líneas de escaneo retro-futuristas dentro del botón */
+    .btn-scanline {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+    background-size: 100% 4px, 6px 100%;
+    opacity: 0.4;
+    pointer-events: none;
+    }
+
+    /* Resplandor interno al pasar el cursor */
+    .btn-border-glow {
+    position: absolute;
+    top: 0; left: -100%; width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+    transition: 0.5s;
+    }
+
+    .btn-download:hover .btn-border-glow {
+    left: 100%;
+    }
+
+    /* Comportamiento Hover Personalizado */
+    .btn-windows:hover {
+    background: rgba(var(--accent-cyan-rgb), 0.04);
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 25px rgba(var(--accent-cyan-rgb), 0.2), inset 0 0 10px rgba(var(--accent-cyan-rgb), 0.1);
+    transform: translateX(8px);
+    }
+    .btn-windows .btn-icon { color: var(--accent-cyan); filter: drop-shadow(0 0 8px rgba(var(--accent-cyan-rgb), 0.6)); }
+
+    .btn-android:hover {
+    background: rgba(164, 198, 57, 0.04);
+    border-color: #a4c639;
+    box-shadow: 0 0 25px rgba(164, 198, 57, 0.2), inset 0 0 10px rgba(164, 198, 57, 0.1);
+    transform: translateX(8px);
+    }
+    .btn-android .btn-icon { color: #a4c639; filter: drop-shadow(0 0 8px rgba(164,198,57,0.6)); }
+
+    .btn-apple:hover {
+    background: rgba(111, 66, 193, 0.04);
+    border-color: #bf00ff;
+    box-shadow: 0 0 25px rgba(191, 0, 255, 0.25), inset 0 0 10px rgba(191, 0, 255, 0.15);
+    transform: translateX(8px);
+    }
+    .btn-apple .btn-icon { color: #bf00ff; filter: drop-shadow(0 0 8px rgba(191,0,255,0.6)); }
+
+    .btn-icon {
+    font-size: 2.3rem;
+    transition: transform 0.3s ease;
+    }
+
+    .btn-text span {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    }
+
+    .btn-text strong {
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    }
+
+    /* ==========================================================================
+    4. CONTENEDOR DE VIDEO MEJORADO (MARCO HUD GAMER)
+    ========================================================================== */
+    .downloads-media-wrapper {
+    flex: 1.1;
+    max-width: 600px;
+    display: flex;
+    justify-content: center;
+    }
+
+    .video-frame-cyber {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 2px solid var(--border);
+    position: relative;
+    background: #000;
+    }
+
+    /* Marco neón externo */
+    .video-frame-cyber::before {
+    content: '';
+    position: absolute;
+    top: -5px; left: -5px; right: -5px; bottom: -5px;
+    border: 1px solid rgba(var(--accent-purple-rgb), 0.3);
+    pointer-events: none;
+    }
+
+    /* Pequeño tag de esquina estética HUD */
+    .corner-tag {
+    position: absolute;
+    top: -10px;
+    right: 15px;
+    background: var(--accent-purple);
+    color: var(--text);
+    font-size: 0.65rem;
+    font-weight: 900;
+    padding: 2px 8px;
+    letter-spacing: 1px;
+    z-index: 3;
+    }
+
+    /* Aura de luz trasera de fondo */
+    .video-glow-effect {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    box-shadow: 0 0 40px rgba(111, 66, 193, 0.25);
+    z-index: -1;
+    animation: pulseGlow 4s infinite alternate;
+    }
+
+    .downloads-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border: 1px solid rgba(var(--accent-cyan-rgb), 0.15);
+    }
+
+    @keyframes pulseGlow {
+    0% { opacity: 0.6; transform: scale(0.99); }
+    100% { opacity: 1; transform: scale(1.01); }
+    }
+
+    /* ==========================================================================
+        5. ADAPTACIÓN RESPONSIVA
+    ========================================================================== */
+    @media (max-width: 968px) {
+    .downloads-container {
+        padding: 5rem 5%;
+    }
+
+    .downloads-grid {
+        flex-direction: column;
+        gap: 4rem;
+    }
+
+    .downloads-content {
+        text-align: center;
+        max-width: 100%;
+    }
+
+    .downloads-title {
+        font-size: 2.6rem;
+    }
+
+    .download-buttons {
+        margin: 0 auto;
+        width: 100%;
+    }
+
+    .btn-download:hover {
+        transform: translateY(-4px); /* Desplazamiento hacia arriba ideal para pantallas táctiles */
+    }
+
+    .downloads-media-wrapper {
+        width: 100%;
+    }
+    }

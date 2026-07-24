@@ -1,0 +1,137 @@
+/* Contenedor principal anclado abajo a la derecha */
+.chatbot-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  font-family: Arial, sans-serif;
+}
+
+/* Botón flotante */
+.chatbot-toggle {
+  background-color: #00e5ff; /* Color cian de PoliGamer */
+  color: #000;
+  border: none;
+  border-radius: 50px;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  transition: transform 0.2s;
+}
+
+.chatbot-toggle:hover {
+  transform: scale(1.05);
+}
+
+/* Ventana principal del chat */
+.chatbot-window {
+  position: absolute;
+  bottom: 60px;
+  right: 0;
+  width: 350px;
+  height: 450px;
+  background-color: #0b0e14; /* Fondo oscuro */
+  border: 1px solid #1a1a2e;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 24px rgba(0,229,255,0.2);
+  overflow: hidden;
+}
+
+/* Encabezado */
+.chatbot-header {
+  background-color: #1a1a2e;
+  color: #fff;
+  padding: 15px;
+  text-align: center;
+  border-bottom: 2px solid #9d00ff; /* Morado de PoliGamer */
+}
+
+.chatbot-header h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+/* Área de mensajes */
+.chatbot-messages {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background-color: #0b0e14;
+}
+
+.chatbot-empty {
+  color: #888;
+  text-align: center;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.message-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.message {
+  max-width: 80%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.user-message {
+  align-self: flex-end;
+  background-color: #00e5ff;
+  color: #000;
+  border-bottom-right-radius: 0;
+}
+
+.ai-message {
+  align-self: flex-start;
+  background-color: #1a1a2e;
+  color: #fff;
+  border: 1px solid #9d00ff;
+  border-bottom-left-radius: 0;
+}
+
+/* Área de input de texto */
+.chatbot-input-area {
+  display: flex;
+  padding: 10px;
+  background-color: #1a1a2e;
+  border-top: 1px solid #333;
+}
+
+.chatbot-input-area input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #333;
+  background-color: #0b0e14;
+  color: #fff;
+  border-radius: 4px;
+  outline: none;
+}
+
+.chatbot-input-area button {
+  background-color: #9d00ff;
+  color: #fff;
+  border: none;
+  padding: 0 15px;
+  margin-left: 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.chatbot-input-area button:hover {
+  background-color: #7b00cc;
+}

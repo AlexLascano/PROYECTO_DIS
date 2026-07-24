@@ -1,0 +1,186 @@
+/* ==========================================================================
+  FOOTER POLIGAMER - TEMA GAMING
+   ========================================================================== */
+
+.footer {
+  background: var(--bg-app);
+  background-image:
+    linear-gradient(rgba(var(--accent-cyan-rgb), 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--accent-cyan-rgb), 0.02) 1px, transparent 1px);
+  background-size: 24px 24px;
+  padding: 4rem 5% 2rem;
+  border-top: 2px solid var(--accent-cyan);
+  color: var(--text-muted);
+  font-family: 'Inter', sans-serif;
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Títulos con acento cyan */
+.footer h3, 
+.footer h4 {
+  color: var(--accent-cyan);
+  text-shadow: 0 0 10px rgba(var(--accent-cyan-rgb), 0.3);
+  margin-bottom: 1.2rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 1rem;
+}
+
+/* Contacto */
+.footer-contact p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+}
+
+/* Links sociales */
+.social-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-muted-3);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  padding: 5px 0;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+/* Hover con glow cyan */
+.social-link:hover {
+  color: var(--accent-cyan);
+  text-shadow: 0 0 8px rgba(var(--accent-cyan-rgb), 0.5);
+  transform: translateX(5px);
+}
+
+.social-link svg {
+  transition: all 0.3s ease;
+  color: var(--accent-purple);
+}
+
+.social-link:hover svg {
+  transform: scale(1.2);
+  color: var(--accent-cyan);
+  filter: drop-shadow(0 0 5px rgba(var(--accent-cyan-rgb), 0.5));
+}
+
+/* Línea divisoria inferior */
+.footer-bottom {
+  text-align: center;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+/* Texto de copyright con acento */
+.footer-bottom span {
+  color: var(--accent-cyan);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 768px) {
+  .footer {
+    padding: 3rem 4% 1.5rem;
+  }
+  
+  .footer-container {
+    gap: 2rem;
+  }
+  
+  .footer h3, 
+  .footer h4 {
+    font-size: 0.9rem;
+  }
+}
+
+/* ==========================================================================
+   TABLET: "Sígueme" siempre centrado en su propia fila
+   ========================================================================== */
+@media (min-width: 601px) and (max-width: 900px) {
+  /* Se cambia de grid a flex-wrap: con el grid "auto-fit" anterior, forzar
+     a .footer-social a ocupar toda la fila (grid-column: 1 / -1) dependía
+     de cuántas columnas terminara generando el auto-fit, y en la práctica
+     no siempre quedaba centrado. Con flex-wrap el comportamiento es
+     predecible: info/contacto comparten fila, y "Sígueme" siempre cae solo
+     en su propia fila completa (flex-basis: 100%) y centrado. */
+  .footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2.5rem 3rem;
+  }
+
+  .footer-info,
+  .footer-contact {
+    flex: 1 1 260px;
+  }
+
+  .footer-social {
+    flex: 1 1 100%;
+    order: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-social .social-icons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* ==========================================================================
+   MÓVIL: todo el footer centrado (una sola columna)
+   ========================================================================== */
+@media (max-width: 600px) {
+  .footer-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 2rem;
+  }
+
+  .footer-info,
+  .footer-contact,
+  .footer-social {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-contact p,
+  .social-link {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .social-icons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}

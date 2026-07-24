@@ -1,0 +1,407 @@
+/* ==========================================================================
+   0. BASE
+   ========================================================================== */
+.catalog-page {
+    min-height: 100vh;
+    background: var(--bg-app);
+    background-image:
+        linear-gradient(rgba(var(--accent-cyan-rgb), 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(var(--accent-cyan-rgb), 0.03) 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--text);
+    padding: 2.5rem 5% 4rem;
+    font-family: 'Inter', sans-serif;
+}
+
+/* ==========================================================================
+   1. HERO
+   ========================================================================== */
+.catalog-hero {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.catalog-hero h1 {
+    font-size: 2rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text);
+}
+
+.catalog-hero h1 span {
+    color: var(--accent-cyan);
+}
+
+.catalog-hero p {
+    color: var(--text-muted);
+    margin-top: 0.4rem;
+}
+
+/* ==========================================================================
+   2. OFERTA DESTACADA
+   ========================================================================== */
+.catalog-featured-offer {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 1.6rem;
+    align-items: center;
+    cursor: pointer;
+    background: linear-gradient(135deg, rgba(var(--accent-purple-rgb), 0.1) 0%, var(--bg-panel) 60%);
+    border: 1px solid rgba(var(--accent-purple-rgb), 0.4);
+    box-shadow: 0 0 40px rgba(var(--accent-purple-rgb), 0.15);
+    padding: 1.6rem;
+    margin-bottom: 2rem;
+}
+
+.catalog-featured-offer img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border: 1px solid var(--border);
+}
+
+.catalog-featured-badge {
+    position: absolute;
+    top: -14px;
+    left: 1.6rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--accent-purple);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0.4rem 0.9rem;
+    box-shadow: 0 0 15px rgba(var(--accent-purple-rgb), 0.6);
+}
+
+.catalog-featured-info h2 {
+    font-size: 1.6rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin: 0.4rem 0 0.5rem;
+    color: var(--text);
+}
+
+.catalog-featured-info p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+}
+
+/* ==========================================================================
+   3. FILTROS
+   ========================================================================== */
+.catalog-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.8rem;
+    padding: 1rem;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+}
+
+.catalog-search {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex: 1;
+    min-width: 220px;
+    padding: 0.6rem 1rem;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    transition: border-color 0.3s ease;
+}
+
+.catalog-search:focus-within {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 10px rgba(var(--accent-cyan-rgb), 0.15);
+}
+
+.catalog-search-icon {
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+
+.catalog-search input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-size: 0.85rem;
+    font-family: inherit;
+}
+
+.catalog-search input::placeholder {
+    color: var(--text-muted);
+}
+
+.catalog-filters select {
+    padding: 0.6rem 1rem;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.85rem;
+    outline: none;
+    border-radius: 0;
+    cursor: pointer;
+}
+
+.catalog-filters select:focus {
+    border-color: var(--accent-cyan);
+}
+
+.catalog-discount-filter {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--text-muted-3);
+    cursor: pointer;
+    user-select: none;
+}
+
+.catalog-discount-filter input {
+    accent-color: var(--accent-cyan);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   4. GRID DE JUEGOS
+   ========================================================================== */
+.catalog-empty {
+    color: var(--text-muted);
+    font-family: monospace;
+    font-size: 0.85rem;
+    padding: 2rem 0;
+    text-align: center;
+    border: 1px dashed var(--border);
+}
+
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.4rem;
+}
+
+.catalog-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.catalog-card:hover {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 20px rgba(var(--accent-cyan-rgb), 0.18);
+    transform: translateY(-3px);
+}
+
+.catalog-card-cover-wrapper {
+    position: relative;
+    width: 100%;
+    height: 150px;
+    overflow: hidden;
+    background: var(--bg-app);
+}
+
+.catalog-card-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.catalog-card-platform {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(5, 7, 10, 0.85);
+    border: 1px solid rgba(var(--accent-cyan-rgb), 0.4);
+    color: var(--accent-cyan);
+    font-size: 0.95rem;
+}
+
+.catalog-card-discount {
+    position: absolute;
+    top: 0.6rem;
+    left: 0.6rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    background: var(--accent-danger);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 0.25rem 0.5rem;
+    box-shadow: 0 0 10px rgba(var(--accent-danger-rgb), 0.6);
+}
+
+.catalog-card-info {
+    padding: 1rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.catalog-card-info h3 {
+    font-size: 1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text);
+}
+
+.catalog-card-genre {
+    align-self: flex-start;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent-purple);
+    border: 1px solid rgba(var(--accent-purple-rgb), 0.4);
+    padding: 0.15rem 0.6rem;
+}
+
+.catalog-card-info p {
+    position: relative;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+    max-height: 3.9em; /* ~3 líneas visibles por defecto */
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    mask-image: linear-gradient(to bottom, #000 65%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent 100%);
+}
+
+/* Al pasar el mouse (o al enfocar la tarjeta con teclado) se revela
+   la descripción completa del juego, igual que en el Dashboard. */
+.catalog-card:hover .catalog-card-info p,
+.catalog-card:focus-within .catalog-card-info p {
+    max-height: 22em;
+    mask-image: none;
+    -webkit-mask-image: none;
+}
+
+/* ==========================================================================
+   5. PRECIOS Y BOTÓN DE COMPRA
+   ========================================================================== */
+.catalog-price-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-top: 0.2rem;
+}
+
+.catalog-price-old {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-decoration: line-through;
+}
+
+.catalog-price-new {
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: var(--accent-cyan);
+    text-shadow: 0 0 8px rgba(var(--accent-cyan-rgb), 0.3);
+}
+
+.catalog-discount-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #fff;
+    background: var(--accent-danger);
+    padding: 0.2rem 0.55rem;
+}
+
+.catalog-buy-btn {
+    margin-top: auto;
+    padding-top: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.75rem;
+    background: var(--accent-cyan);
+    color: var(--bg-app);
+    border: none;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.catalog-buy-btn:hover:not(:disabled) {
+    background: #ffffff;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.35);
+}
+
+.catalog-buy-btn:disabled {
+    background: var(--border);
+    color: var(--text-muted);
+    cursor: not-allowed;
+}
+
+.catalog-featured-info .catalog-buy-btn {
+    width: auto;
+    padding: 0.85rem 1.6rem;
+}
+
+/* ==========================================================================
+   6. RESPONSIVIDAD
+   ========================================================================== */
+@media (max-width: 860px) {
+    .catalog-featured-offer {
+        grid-template-columns: 1fr;
+    }
+
+    .catalog-featured-offer img {
+        height: 180px;
+    }
+}
+
+@media (max-width: 560px) {
+    .catalog-page {
+        padding: 1.8rem 4% 3rem;
+    }
+
+    .catalog-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .catalog-filters select {
+        width: 100%;
+    }
+
+    .catalog-search {
+        width: 100%;
+        min-width: 0;
+    }
+}

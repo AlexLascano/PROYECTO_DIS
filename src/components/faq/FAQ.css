@@ -1,0 +1,246 @@
+/* ==========================================================================
+   1. ESTRUCTURA DE DOS COLUMNAS - ALINEACIÓN VERTICAL CENTRADA
+   ========================================================================== */
+.faq-section {
+  padding: 6rem 6%;
+  background: radial-gradient(circle at 30% 50%, var(--bg-panel-alt) 0%, var(--bg-app) 100%);
+  color: var(--text);
+  border-top: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.faq-grid {
+  display: flex;
+  flex-direction: row;     /* Forzamos las dos columnas en escritorio */
+  align-items: center;     /* ¡Clave! Centra el video verticalmente con las preguntas */
+  justify-content: space-between;
+  max-width: 1400px;       /* Un poco más ancho para albergar el video gigante */
+  width: 100%;
+  gap: 4rem;               /* Espacio de separación entre columnas */
+  z-index: 2;
+}
+
+/* ==========================================================================
+   2. COLUMNA IZQUIERDA - EL VIDEO DEL ROBOT (GRANDE)
+   ========================================================================== */
+.faq-media-wrapper {
+  flex: 1.1;               /* Aumentamos la proporción para que sea grande */
+  width: 100%;
+  max-width: 650px;        /* ¡Tamaño ampliado para que impacte! */
+  display: flex;
+  justify-content: center;
+}
+
+.faq-video-frame-cyber {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 2px solid var(--border);
+  position: relative;
+  background: #000;
+  box-shadow: 0 0 35px rgba(var(--accent-cyan-rgb), 0.1);
+}
+
+/* Detalles decorativos estilo HUD Gamer */
+.faq-video-frame-cyber::before {
+  content: '';
+  position: absolute;
+  top: -6px; left: -6px; right: -6px; bottom: -6px;
+  border: 1px solid rgba(var(--accent-cyan-rgb), 0.25);
+  pointer-events: none;
+}
+
+.faq-corner-tag {
+  position: absolute;
+  top: -10px;
+  left: 20px;
+  background: var(--accent-cyan);
+  color: var(--bg-panel);
+  font-size: 0.65rem;
+  font-weight: 900;
+  padding: 2px 10px;
+  letter-spacing: 1px;
+  z-index: 3;
+}
+
+.faq-video-glow {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  box-shadow: 0 0 50px rgba(var(--accent-cyan-rgb), 0.2);
+  z-index: -1;
+}
+
+.faq-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border: 1px solid rgba(var(--accent-purple-rgb), 0.15);
+}
+
+/* ==========================================================================
+   3. COLUMNA DERECHA - PREGUNTAS FRECUENTES
+   ========================================================================== */
+.faq-content {
+  flex: 1.2;               /* Proporción equilibrada para el texto */
+  width: 100%;
+  max-width: 680px;
+  text-align: left;        /* Textos alineados a la izquierda */
+}
+
+.faq-tag {
+  color: var(--accent-purple);
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  display: block;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 0 10px rgba(var(--accent-purple-rgb), 0.4);
+}
+
+.faq-title { 
+  font-size: 3.2rem;
+  margin-bottom: 2.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 900;
+  background: linear-gradient(180deg, var(--text) 40%, var(--text-muted-3) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.faq-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+
+/* Items del Acordeón con bordes afilados */
+@keyframes faqItemFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.faq-item {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-soft);
+  border-radius: 0px; /* Bordes estrictamente rectos */
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  backdrop-filter: blur(5px);
+  animation: faqItemFadeIn 0.6s cubic-bezier(0.25, 0.8, 0.25, 1) both;
+}
+
+.faq-item:hover {
+  border-color: var(--accent-purple);
+  box-shadow: 0 0 15px rgba(var(--accent-purple-rgb), 0.15);
+}
+
+.faq-item.active {
+  border-color: var(--accent-cyan);
+  background: rgba(0, 242, 254, 0.02);
+  box-shadow: 0 0 20px rgba(var(--accent-cyan-rgb), 0.1);
+}
+
+.faq-question {
+  width: 100%;
+  padding: 1.4rem 1.8rem;
+  background: none;
+  border: none;
+  color: var(--text);
+  text-align: left;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+.faq-question:hover {
+  color: var(--accent-cyan);
+}
+
+.faq-item.active .faq-question {
+  color: var(--accent-cyan);
+}
+
+.faq-icon {
+  font-size: 1.4rem;
+  color: var(--accent-purple);
+  line-height: 1;
+  display: inline-block;
+  transition: color 0.3s ease, transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.faq-item.active .faq-icon {
+  color: var(--accent-cyan);
+  transform: rotate(45deg);
+}
+
+.faq-answer {
+  max-height: 0px;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.faq-answer-inner {
+  padding: 0 1.8rem 1.5rem 1.8rem;
+  color: var(--text-muted-3);
+  line-height: 1.6;
+  font-size: 1rem;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.faq-item.active .faq-answer-inner {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.08s;
+}
+
+/* ==========================================================================
+   4. ADAPTACIÓN RESPONSIVA (MÓVILES - MEDIA QUERIES)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .faq-grid {
+    flex-direction: column;  /* Se apila verticalmente en tablets y celulares */
+    gap: 3rem;
+  }
+
+  .faq-media-wrapper {
+    max-width: 100%;         /* Ocupa todo el ancho disponible en móvil */
+  }
+
+  .faq-content {
+    max-width: 100%;
+    text-align: center;      /* Centramos los títulos solo en pantallas pequeñas */
+  }
+
+  .faq-title {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .faq-question {
+    padding: 1.2rem 1.4rem;
+    font-size: 1.05rem;
+  }
+
+  .faq-answer-inner {
+    padding: 0 1.4rem 1.3rem 1.4rem;
+  }
+}

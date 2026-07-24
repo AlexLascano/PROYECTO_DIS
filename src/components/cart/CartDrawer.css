@@ -1,0 +1,450 @@
+/* ==========================================================================
+   TRIGGER (ícono en el Header)
+   ========================================================================== */
+.cart-trigger {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0 !important;
+    background: var(--bg-panel) !important;
+    border: 1px solid var(--border) !important;
+    color: var(--accent-cyan) !important;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.cart-trigger svg {
+    width: 1em;
+    height: 1em;
+    display: block;
+}
+
+.cart-trigger:hover {
+    border-color: var(--accent-cyan) !important;
+    box-shadow: 0 0 12px rgba(var(--accent-cyan-rgb), 0.35);
+    transform: translateY(-2px);
+}
+
+.cart-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent-purple);
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 800;
+    border-radius: 999px;
+    box-shadow: 0 0 8px rgba(var(--accent-purple-rgb), 0.7);
+}
+
+/* ==========================================================================
+   OVERLAY + DRAWER
+   ========================================================================== */
+.cart-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(2px);
+    z-index: 1090;
+}
+
+.cart-drawer {
+    position: fixed;
+    top: 0;
+    right: -420px;
+    width: 100%;
+    max-width: 400px;
+    height: 100vh;
+    height: 100dvh; /* evita saltos al aparecer/ocultarse la barra del navegador en móvil */
+    background: var(--bg-panel);
+    border-left: 1px solid var(--border);
+    box-shadow: -10px 0 40px rgba(0, 0, 0, 0.5);
+    z-index: 1100;
+    display: flex;
+    flex-direction: column;
+    transition: right 0.35s ease;
+    /* El panel ahora se renderiza vía portal directo en <body>, así que
+       siempre se posiciona respecto al viewport real, sin quedar atrapado
+       dentro de contenedores con backdrop-filter/transform. */
+}
+
+.cart-drawer.open {
+    right: 0;
+}
+
+.cart-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 1.4rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-panel-alt);
+}
+
+.cart-drawer-header h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent-cyan);
+}
+
+.cart-close-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 0.3rem;
+    transition: color 0.2s ease;
+}
+
+.cart-close-btn:hover {
+    color: var(--accent-danger);
+}
+
+/* ==========================================================================
+   ESTADO VACÍO
+   ========================================================================== */
+.cart-empty {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 2rem;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.cart-empty p {
+    font-size: 1rem;
+    color: var(--text-soft);
+}
+
+.cart-empty span {
+    font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   ITEMS
+   ========================================================================== */
+.cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    padding: 0.6rem;
+}
+
+.cart-item img {
+    width: 64px;
+    height: 48px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: var(--bg-app);
+}
+
+.cart-item-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+}
+
+.cart-item-name {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cart-item-platform {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+}
+
+.cart-item-price {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    margin-top: 0.15rem;
+}
+
+.cart-item-price-old {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    text-decoration: line-through;
+}
+
+.cart-item-price-new {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--accent-cyan);
+}
+
+.cart-item-discount {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--accent-danger);
+}
+
+.cart-item-remove {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 0.95rem;
+    padding: 0.4rem;
+    flex-shrink: 0;
+    transition: color 0.2s ease;
+}
+
+.cart-item-remove:hover {
+    color: var(--accent-danger);
+}
+
+/* ==========================================================================
+   FOOTER / CHECKOUT
+   ========================================================================== */
+.cart-footer {
+    padding: 1.2rem 1.4rem 1.4rem;
+    border-top: 1px solid var(--border);
+    background: var(--bg-panel-alt);
+}
+
+.cart-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.cart-total-value {
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--accent-cyan);
+    text-shadow: 0 0 10px rgba(var(--accent-cyan-rgb), 0.35);
+}
+
+.cart-checkout-btn {
+    width: 100%;
+    padding: 0.9rem;
+    background: linear-gradient(135deg, var(--accent-purple) 0%, var(--accent-cyan) 100%);
+    color: #fff;
+    border: none;
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.cart-checkout-btn:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 0 20px rgba(var(--accent-cyan-rgb), 0.35);
+}
+
+.cart-clear-btn {
+    width: 100%;
+    margin-top: 0.6rem;
+    padding: 0.6rem;
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.cart-clear-btn:hover {
+    color: var(--accent-danger);
+    border-color: var(--accent-danger);
+}
+
+/* ==========================================================================
+   RESPONSIVIDAD
+   ========================================================================== */
+
+/* Tablets (incluye iPad en vertical): el panel ya no necesita ocupar toda
+   la pantalla, pero sí ser más angosto y con menos padding que en
+   escritorio para aprovechar mejor el espacio. Este breakpoint coincide
+   con el que usa Header.css para pasar a menú hamburguesa (968px), así el
+   carrito y el header cambian de "modo" al mismo tiempo. */
+@media (max-width: 968px) {
+    .cart-drawer {
+        max-width: 360px;
+    }
+
+    .cart-drawer-header {
+        padding: 1rem 1.1rem;
+    }
+
+    .cart-footer {
+        padding: 1rem 1.1rem 1.2rem;
+    }
+}
+
+/* Celulares: el panel pasa a ocupar el 100% del ancho, ya que un panel
+   angosto en pantallas pequeñas es difícil de usar (imágenes/texto muy
+   apretados). */
+@media (max-width: 600px) {
+    .cart-drawer {
+        max-width: 100%;
+        right: -100%;
+    }
+
+    .cart-item {
+        gap: 0.6rem;
+        padding: 0.5rem;
+    }
+
+    .cart-item img {
+        width: 56px;
+        height: 42px;
+    }
+
+    .cart-item-name {
+        font-size: 0.8rem;
+    }
+
+    .cart-drawer-header,
+    .cart-footer {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    /* Respeta el "notch"/home-indicator en iPhones con pantalla completa. */
+    .cart-footer {
+        padding-bottom: calc(1.2rem + env(safe-area-inset-bottom));
+    }
+}
+
+/* ==========================================================================
+   TOAST DE CONFIRMACIÓN DE COMPRA
+   (mismas clases .confirm-toast* que usa Dashboard.css para eliminar un
+   juego; se repiten aquí para que funcionen aunque el Dashboard.css nunca
+   se haya cargado, y se añade la variante --confirm en cian para una
+   acción positiva, en vez del rojo de "eliminar").
+   ========================================================================== */
+.confirm-toast {
+    color: var(--text);
+    font-family: inherit;
+}
+
+.Toastify__toast.confirm-toast-container {
+    background: var(--bg-panel) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border);
+}
+
+.confirm-toast-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    color: var(--accent-danger);
+}
+
+.confirm-toast-title--info {
+    color: var(--accent-cyan);
+}
+
+.confirm-toast-desc {
+    margin: 0.4rem 0 0.9rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.confirm-toast-actions {
+    display: flex;
+    gap: 0.6rem;
+}
+
+.confirm-toast-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    flex: 1;
+    padding: 0.5rem 0.8rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.confirm-toast-btn--danger {
+    background: var(--accent-danger);
+    color: #fff;
+}
+
+.confirm-toast-btn--danger:hover {
+    filter: brightness(1.1);
+}
+
+.confirm-toast-btn--confirm {
+    background: var(--accent-cyan);
+    color: var(--bg-app);
+}
+
+.confirm-toast-btn--confirm:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 0 12px rgba(var(--accent-cyan-rgb), 0.4);
+}
+
+.confirm-toast-btn--cancel {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.confirm-toast-btn--cancel:hover {
+    border-color: var(--text-muted);
+}
