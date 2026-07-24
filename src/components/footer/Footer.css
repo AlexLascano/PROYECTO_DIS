@@ -111,3 +111,76 @@
     font-size: 0.9rem;
   }
 }
+
+/* ==========================================================================
+   TABLET: "Sígueme" siempre centrado en su propia fila
+   ========================================================================== */
+@media (min-width: 601px) and (max-width: 900px) {
+  /* Se cambia de grid a flex-wrap: con el grid "auto-fit" anterior, forzar
+     a .footer-social a ocupar toda la fila (grid-column: 1 / -1) dependía
+     de cuántas columnas terminara generando el auto-fit, y en la práctica
+     no siempre quedaba centrado. Con flex-wrap el comportamiento es
+     predecible: info/contacto comparten fila, y "Sígueme" siempre cae solo
+     en su propia fila completa (flex-basis: 100%) y centrado. */
+  .footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2.5rem 3rem;
+  }
+
+  .footer-info,
+  .footer-contact {
+    flex: 1 1 260px;
+  }
+
+  .footer-social {
+    flex: 1 1 100%;
+    order: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-social .social-icons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* ==========================================================================
+   MÓVIL: todo el footer centrado (una sola columna)
+   ========================================================================== */
+@media (max-width: 600px) {
+  .footer-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 2rem;
+  }
+
+  .footer-info,
+  .footer-contact,
+  .footer-social {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-contact p,
+  .social-link {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .social-icons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}

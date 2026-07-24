@@ -66,6 +66,7 @@
     width: 100%;
     max-width: 400px;
     height: 100vh;
+    height: 100dvh; /* evita saltos al aparecer/ocultarse la barra del navegador en móvil */
     background: var(--bg-panel);
     border-left: 1px solid var(--border);
     box-shadow: -10px 0 40px rgba(0, 0, 0, 0.5);
@@ -73,6 +74,9 @@
     display: flex;
     flex-direction: column;
     transition: right 0.35s ease;
+    /* El panel ahora se renderiza vía portal directo en <body>, así que
+       siempre se posiciona respecto al viewport real, sin quedar atrapado
+       dentro de contenedores con backdrop-filter/transform. */
 }
 
 .cart-drawer.open {
@@ -303,10 +307,58 @@
 /* ==========================================================================
    RESPONSIVIDAD
    ========================================================================== */
-@media (max-width: 480px) {
+
+/* Tablets (incluye iPad en vertical): el panel ya no necesita ocupar toda
+   la pantalla, pero sí ser más angosto y con menos padding que en
+   escritorio para aprovechar mejor el espacio. Este breakpoint coincide
+   con el que usa Header.css para pasar a menú hamburguesa (968px), así el
+   carrito y el header cambian de "modo" al mismo tiempo. */
+@media (max-width: 968px) {
+    .cart-drawer {
+        max-width: 360px;
+    }
+
+    .cart-drawer-header {
+        padding: 1rem 1.1rem;
+    }
+
+    .cart-footer {
+        padding: 1rem 1.1rem 1.2rem;
+    }
+}
+
+/* Celulares: el panel pasa a ocupar el 100% del ancho, ya que un panel
+   angosto en pantallas pequeñas es difícil de usar (imágenes/texto muy
+   apretados). */
+@media (max-width: 600px) {
     .cart-drawer {
         max-width: 100%;
         right: -100%;
+    }
+
+    .cart-item {
+        gap: 0.6rem;
+        padding: 0.5rem;
+    }
+
+    .cart-item img {
+        width: 56px;
+        height: 42px;
+    }
+
+    .cart-item-name {
+        font-size: 0.8rem;
+    }
+
+    .cart-drawer-header,
+    .cart-footer {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    /* Respeta el "notch"/home-indicator en iPhones con pantalla completa. */
+    .cart-footer {
+        padding-bottom: calc(1.2rem + env(safe-area-inset-bottom));
     }
 }
 

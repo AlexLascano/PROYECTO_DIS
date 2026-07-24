@@ -1,4 +1,4 @@
-import { createContext, useContext } from 'react';
+import { createContext, useContext, useState } from 'react';
 import { doc, updateDoc } from 'firebase/firestore';
 import { toast } from 'react-toastify';
 import { FaCheckCircle, FaExclamationTriangle, FaShoppingCart, FaInfoCircle } from 'react-icons/fa';
@@ -34,6 +34,15 @@ export const CartProvider = ({ children }) => {
 
     const carrito = perfil?.carrito || [];
     const biblioteca = perfil?.biblioteca || [];
+
+    // Estado único de apertura del drawer. Antes cada <CartDrawer /> (el de
+    // escritorio y el del menú móvil) tenía su propio useState interno, lo
+    // que generaba dos <aside> del carrito montados a la vez. Centralizarlo
+    // aquí permite tener un solo panel real (renderizado por portal) que
+    // cualquiera de los botones "carrito" pueda abrir/cerrar.
+    const [carritoAbierto, setCarritoAbierto] = useState(false);
+    const abrirCarrito = () => setCarritoAbierto(true);
+    const cerrarCarrito = () => setCarritoAbierto(false);
 
     const guardarCarrito = async (nuevoCarrito) => {
         if (!usuario) return;
@@ -153,6 +162,9 @@ export const CartProvider = ({ children }) => {
         biblioteca,
         total,
         precioFinal,
+        carritoAbierto,
+        abrirCarrito,
+        cerrarCarrito,
         yaEnBiblioteca,
         yaEnCarrito,
         agregarAlCarrito,
